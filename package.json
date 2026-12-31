@@ -1,0 +1,38 @@
+{
+  "name": "rollcall",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared sign-up lists with live updates, fair waitlists, and no lost entries.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "npm run build:client && npm run build:worker",
+    "build:client": "vite build",
+    "build:worker": "esbuild worker/index.ts --bundle --format=esm --outfile=dist/worker.js --platform=neutral --target=es2022 --log-level=warning",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.worker.json --noEmit",
+    "check": "npm run typecheck && npm run build",
+    "preview:worker": "wrangler dev --local -c wrangler.jsonc --inspector-port 9229",
+    "realtime:local": "wrangler dev --local -c freebuff-realtime/wrangler.jsonc --inspector-port 9230",
+    "test:api": "node scripts/test-api.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource-variable/fraunces": "^6.0.3",
+    "hono": "^5.0.7",
+    "jspdf": "^4.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261229.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "wrangler": "4.148.0",
+    "ws": "^8.23.4"
+  }
+}
