@@ -4,7 +4,7 @@
 
 Rollcall lets a group create a sign-up list, share one link, and join in seconds. It keeps confirmed spots exact, runs a fair automatic waitlist, updates every open browser live, and lets organizers export the roster as WhatsApp-ready text, CSV, or PDF.
 
-- **Live app:** [rollcall-80uwve-preview.freebuff.site](https://rollcall-80uwve-preview.freebuff.site)
+- **Live app:** [rollcall-80uwve.freebuff.site](https://rollcall-80uwve.freebuff.site)
 - **Repository:** [github.com/shauryasingh7710-cpu/csiappdevt1](https://github.com/shauryasingh7710-cpu/csiappdevt1)
 
 ## What it does
@@ -117,10 +117,10 @@ The suite runs against `http://127.0.0.1:8787` by default and checks:
 - Capacity raises, cap below confirmed count, and removing the limit
 - Unlimited lists and input validation
 
-The same 83 checks also passed against the hosted preview:
+The same 83 checks also passed against the live site:
 
 ```bash
-BASE_URL=https://rollcall-80uwve-preview.freebuff.site ALLOW_REMOTE_TESTS=1 npm run test:api
+BASE_URL=https://rollcall-80uwve.freebuff.site ALLOW_REMOTE_TESTS=1 npm run test:api
 ```
 
 The suite creates fresh test lists, so it refuses to run against a non-local URL unless `ALLOW_REMOTE_TESTS=1` is set.
